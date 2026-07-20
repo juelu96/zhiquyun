@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>职趣云集团 — 数字化教育科技生态构建者</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 编辑顶栏（默认完全隐藏） ===== -->
+<div class="edit-bar" id="editBar">
+  <div class="eb-left">
+    <span>🔧 编辑模式</span>
+    <div class="dev-preview">
+      <button class="on" onclick="setDev('d',this)" title="桌面端预览">🖥</button>
+      <button onclick="setDev('m',this)" title="手机端预览">📱</button>
+    </div>
+  </div>
+  <div class="eb-right">
+    <button class="eb-export" onclick="exportPage(false)">导出(含编辑)</button>
+    <button class="eb-export-clean" onclick="exportPage(true)">导出(纯净版)</button>
+    <button class="eb-close" onclick="exitEdit()">退出编辑</button>
+  </div>
+</div>
+
+<!-- ===== 浮动元素编辑工具栏 ===== -->
+<div class="el-toolbar" id="elToolbar">
+  <div class="tb-group">
+    <label>字号</label>
+    <select id="tbFontSize" onchange="applyStyle('fontSize',this.value)">
+      <option value="10px">10</option><option value="11px">11</option><option value="12px">12</option>
+      <option value="13px">13</option><option value="14px">14</option><option value="15px">15</option>
+      <option value="16px">16</option><option value="18px">18</option><option value="20px">20</option>
+      <option value="22px">22</option><option value="24px">24</option><option value="26px">26</option>
+      <option value="28px">28</option><option value="32px">32</option><option value="36px">36</option>
+      <option value="42px">42</option><option value="48px">48</option>
+    </select>
+  </div>
+  <div class="tb-group">
+    <label>颜色</label>
+    <input type="color" id="tbColor" value="#1c2530" onchange="applyStyle('color',this.value)">
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" id="tbBold" onclick="toggleStyle('fontWeight')" title="加粗"><b>B</b></button>
+    <button class="tb-btn" id="tbItalic" onclick="toggleStyle('fontStyle')" title="斜体"><i>I</i></button>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" id="tbLeft" onclick="applyStyle('textAlign','left')" title="左对齐">⫷</button>
+    <button class="tb-btn" id="tbCenter" onclick="applyStyle('textAlign','center')" title="居中">⫿</button>
+    <button class="tb-btn" id="tbRight" onclick="applyStyle('textAlign','right')" title="右对齐">⫸</button>
+  </div>
+  <div class="tb-group">
+    <label>行高</label>
+    <select id="tbLineH" onchange="applyStyle('lineHeight',this.value)">
+      <option value="1.2">1.2</option><option value="1.4">1.4</option><option value="1.5">1.5</option>
+      <option value="1.6">1.6</option><option value="1.75">1.75</option><option value="1.9">1.9</option>
+      <option value="2.0">2.0</option><option value="2.4">2.4</option>
+    </select>
+  </div>
+  <button class="tb-close" onclick="deselectEl()">✕</button>
+</div>
+
+<!-- ===== 页面主体 ===== -->
+<div class="page" id="pg">
+
+<!-- Hero -->
+<section class="hero" data-sec="首屏Banner">
+  <div class="sec-handle"><span class="sec-label">首屏Banner</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+  <div class="hero-bg" style="background-image:url('images/hero_banner.jpg')" data-edit-img></div>
+  <div class="hero-ov"></div>
+  <div class="hero-in wrap">
+    <img src="images/zhiquyun_logo.png" alt="职趣云集团" class="hero-logo">
+    <h1 data-edit>职趣云集团</h1>
+    <p class="hero-sub" data-edit>数字化教育科技生态构建者</p>
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<!-- S1 企业概况 -->
+<section class="sec sec-g" data-sec="企业概况" id="s1">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">企业概况</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><button onclick="swapGrid(this)" title="翻转图文位置">⇄</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">ENTERPRISE OVERVIEW</span>
+    <h2 class="st" data-edit>企业概况</h2>
+    <p class="sd" data-edit>以AI实训为核心驱动力的综合型产业集团，坐拥多层级官方认证资质，构筑行业稀缺信任壁垒</p>
+    <div class="dv"></div>
+    <div class="s1-g">
+      <div>
+        <p class="s1-txt" data-edit>职趣云是以AI实训为核心驱动力的综合型产业集团，聚焦数字经济领域人才培养与产业服务，构建"人才—服务—内容"三位一体的数字生态闭环。依托多层级官方认证资质与省级AI实训基地身份，为行业提供从人才培育到产业输出的全链路解决方案。</p>
+      </div>
+      <div class="s1-img" data-edit-img>
+        <img src="images/office_env.jpg" alt="职趣云办公环境">
+      </div>
+    </div>
+    <div class="crt-r">
+      <div class="crt">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+        <h4 data-edit>国家高新技术企业</h4>
+        <p data-edit>国家级认证</p>
+      </div>
+      <div class="crt">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <h4 data-edit>民办学校办学许可证</h4>
+        <p data-edit>办学合规资质</p>
+      </div>
+      <div class="crt">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h4 data-edit>省级AI实训基地</h4>
+        <p data-edit>广东省人工智能协会实训基地、广东省人力资源协会AI实训基地</p>
+      </div>
+    </div>
+    <div class="brd-r">
+      <div class="brd">
+        <img src="images/zhiquyun_logo.png" alt="职趣云">
+        <h5 data-edit>职趣云</h5>
+        <p data-edit>母公司 — 集团统筹、技术研发、商务合作主体</p>
+      </div>
+      <div class="brd">
+        <img src="images/shenglixingqiu_logo.png" alt="胜利星球">
+        <h5 data-edit>胜利星球</h5>
+        <p data-edit>线上中台 — 课程学习、灵活就业接单、流量运营中心</p>
+      </div>
+      <div class="brd">
+        <img src="images/zhida_logo.png" alt="职达未来" style="height:44px">
+        <h5 data-edit>职达未来</h5>
+        <p data-edit>线下实训载体 — 封闭式AI人才定向实训、就业输送基地</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 数据 -->
+<section class="sec" style="padding:36px 0" data-sec="数据展示">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">数据展示</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <div class="ds">
+      <div class="dc"><div class="dn" data-edit>13<span class="du">%</span></div><div class="dl" data-edit>核心产业增加值占GDP比重</div></div>
+      <div class="dc"><div class="dn" data-edit>3000<span class="du">万+</span></div><div class="dl" data-edit>全国数字人才缺口</div></div>
+      <div class="dc"><div class="dn" data-edit>20<span class="du">%+</span></div><div class="dl" data-edit>人才缺口年增速</div></div>
+      <div class="dc"><div class="dn" data-edit>40<span class="du">%+</span></div><div class="dl" data-edit>数字经济占GDP比重</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S2 商业模式 -->
+<section class="sec sec-g" data-sec="商业模式" id="s2">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">商业模式</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><button onclick="swapGrid(this)" title="翻转图文位置">⇄</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">CORE MODEL</span>
+    <h2 class="st" data-edit>实训驱动型人才闭环体系</h2>
+    <p class="sd" data-edit>摒弃传统理论授课模式，将真实商业项目作为学员核心实训场景，实现全链路闭环</p>
+    <div class="dv"></div>
+    <div class="s2-g">
+      <div class="s2-img" data-edit-img>
+        <img src="images/business_scene.jpg" alt="商业模式">
+      </div>
+      <div>
+        <ol class="fl">
+          <li><h4 data-edit>AI课程学习</h4><p data-edit>学员在校学习AI课程，掌握AIGC、AI编程核心技能</p></li>
+          <li><h4 data-edit>真实项目实训</h4><p data-edit>接入胜利星球灵活就业接单池，通过真实小订单完成实训练习</p></li>
+          <li><h4 data-edit>商业实战创收</h4><p data-edit>参与集团AI广告、AI漫剧商业制作，边学边练边接单创收</p></li>
+          <li><h4 data-edit>定向就业输送</h4><p data-edit>通过协会渠道、合作企业渠道定向对外输送就业</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 B端赋能 -->
+<section class="sec" data-sec="B端赋能" id="s3">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">B端赋能</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">B2B EMPOWERMENT</span>
+    <h2 class="st" data-edit>B端全链路教培机构赋能</h2>
+    <p class="sd" data-edit>依托集团沉淀的三大核心能力，面向培训机构、院校、企业开放商业化合作，独立或打包合作</p>
+    <div class="dv"></div>
+    <div class="em-r">
+      <div class="emc">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <h4 data-edit>流量赋能</h4>
+        <p data-edit>为合作方提供新媒体账号运营、短视频内容策划、信息流广告投放、学员获客全案服务，解决流量获取难、投放投产低痛点。</p>
+      </div>
+      <div class="emc">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <h4 data-edit>SaaS系统赋能</h4>
+        <p data-edit>输出标准化贴牌网校系统、教务管理系统、销售转化SaaS工具，合作方可快速搭建自有线上教学平台。</p>
+      </div>
+      <div class="emc">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h4 data-edit>接单与就业赋能</h4>
+        <p data-edit>共享胜利星球灵活就业接单资源库、全省协会就业渠道、企业人才输送网络，补齐学员就业出口短板。</p>
+      </div>
+    </div>
+    <div class="em-ex" data-edit><strong>配套增值合作：</strong>全自研AI体系课程（AIGC创意、AI大模型编程两大产品线）支持贴牌、分销授权合作。</div>
+  </div>
+</section>
+
+<!-- S4 线下实训 -->
+<section class="sec sec-g" data-sec="线下实训" id="s4">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">线下实训</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><button onclick="swapGrid(this)" title="翻转图文位置">⇄</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">AI TRAINING</span>
+    <h2 class="st" data-edit>定向AI人才实训与就业输送</h2>
+    <p class="sd" data-edit>依托三大省级官方AI实训基地身份、民办办学资质，为政企客户提供定向人才培养解决方案</p>
+    <div class="dv"></div>
+    <div class="s4-g">
+      <div class="s4-img" data-edit-img>
+        <img src="images/training_base.jpg" alt="实训基地">
+      </div>
+      <div class="s4c">
+        <h5 data-edit>培养品类</h5>
+        <ul>
+          <li data-edit>AIGC创意类：AI影视、AI漫剧、3D建模、AI绘画设计</li>
+          <li data-edit>AI编程技术类：AI自动化编程、Web Code开发、大模型落地应用</li>
+        </ul>
+        <h5 data-edit>业务模式</h5>
+        <ul>
+          <li data-edit>承接企业定制化岗前集训</li>
+          <li data-edit>地方人社人才培育项目</li>
+          <li data-edit>合作机构人才代培业务</li>
+        </ul>
+        <h5 data-edit>交付目标</h5>
+        <ul>
+          <li data-edit>以稳定就业、定向人才输送为唯一考核标准</li>
+          <li data-edit>结业学员推荐进入合作企业就业</li>
+          <li data-edit>可入驻胜利星球接单平台自主接单</li>
+        </ul>
+        <h5 data-edit>战略规划</h5>
+        <ul>
+          <li data-edit>全国重点城市布局3-5个高标准实训基地</li>
+          <li data-edit>年均培养并输送合格人才3000+人</li>
+          <li data-edit>学员综合就业率稳定保持95%以上</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 AI内容 -->
+<section class="sec" data-sec="AI内容制作" id="s5">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">AI内容制作</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><button onclick="swapGrid(this)" title="翻转图文位置">⇄</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">AI CONTENT</span>
+    <h2 class="st" data-edit>AI商业内容定制制作</h2>
+    <p class="sd" data-edit>依托内部实训体系孵化的规模化AI创作人才团队，对外市场化承接商业内容订单</p>
+    <div class="dv"></div>
+    <div class="s5-g">
+      <div>
+        <div class="s5-l">
+          <div class="s5i"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg><span data-edit>AI品牌广告片</span></div>
+          <div class="s5i"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-edit>信息流投流短视频</span></div>
+          <div class="s5i"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-edit>定制化AI漫剧</span></div>
+          <div class="s5i"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span data-edit>AI 3D视觉内容</span></div>
+          <div class="s5i"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><path d="M17.5 10.5a2.5 2.5 0 0 1 0 5"/><path d="M3 17c0-2.76 4-5 9-5s9 2.24 9 5"/></svg><span data-edit>AI创意视觉绘画</span></div>
+          <div class="s5i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-edit>更多AI创意服务</span></div>
+        </div>
+        <div class="s5a" data-edit><strong>核心优势：</strong>自有人才池、自有课程方法论、标准化生产流程，交付效率高、成本可控，可长期为品牌方、广告公司、教培同行、电商商家提供稳定内容代工合作。</div>
+      </div>
+      <div class="s5-img" data-edit-img>
+        <img src="images/ai_studio.jpg" alt="AI内容制作">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 课程体系 -->
+<section class="sec sec-g" data-sec="课程体系" id="s6">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">课程体系</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">CURRICULUM</span>
+    <h2 class="st" data-edit>自研两大课程体系</h2>
+    <p class="sd" data-edit>覆盖创意与技术双赛道，全链路AI实战能力培养</p>
+    <div class="dv"></div>
+    <div class="cr-r">
+      <div class="crc">
+        <h4><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg><span data-edit>AIGC创意创作赛道</span></h4>
+        <ul>
+          <li data-edit>AI影视制作</li>
+          <li data-edit>AI漫剧创作</li>
+          <li data-edit>AI 3D建模</li>
+          <li data-edit>AI视觉绘画设计</li>
+        </ul>
+      </div>
+      <div class="crc">
+        <h4><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-edit>AI大模型技术编程赛道</span></h4>
+        <ul>
+          <li data-edit>AI自动化编程</li>
+          <li data-edit>Web Code智能开发</li>
+          <li data-edit>大模型行业落地实操课程</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 荣誉 -->
+<section class="sec" data-sec="荣誉资质" id="honors">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">荣誉资质</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <span class="tag">HONORS</span>
+    <h2 class="st" data-edit>实力见证 · 行业认可</h2>
+    <p class="sd" data-edit>多年深耕，持续获得行业权威认可</p>
+    <div class="dv"></div>
+    <div class="hr">
+      <div class="hi" data-edit>腾讯最佳全链路提效奖</div>
+      <div class="hi" data-edit>B站效果营销年度合作伙伴</div>
+      <div class="hi" data-edit>"发现教育新势力"年度新职业教育品牌</div>
+      <div class="hi" data-edit>2021京东教育行业之星</div>
+      <div class="hi" data-edit>2021年度口碑影响力教育品牌</div>
+      <div class="hi" data-edit>Boss直聘ECHO2022最爱人才雇主奖</div>
+      <div class="hi" data-edit>2023年B站教育行业年度最佳合作伙伴</div>
+      <div class="hi" data-edit>2024年高新技术企业认证</div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 商业合作 -->
+<section class="sec sec-g" data-sec="商业合作体系" id="s7">
+  <div class="wrap">
+    <div class="sec-handle"><span class="sec-label">商业合作体系</span><button onclick="moveSec(this,-1)" title="上移">↑</button><button onclick="moveSec(this,1)" title="下移">↓</button><input type="color" onchange="changeSecBg(this)" title="背景色"></div>
+    <div class="sb">
+      <span class="tag" style="color:rgba(255,255,255,.6)">COOPERATION</span>
+      <h2 class="st" style="color:#fff" data-edit>三位一体 · 稳定可复制的商业合作体系</h2>
+      <p class="sd" style="color:rgba(255,255,255,.7)" data-edit>以「项目化实训+就业接单」为独有商业模式内核，凭借全套权威资质建立信任基础</p>
+      <div class="dv" style="background:rgba(255,255,255,.3)"></div>
+      <div class="sg">
+        <div class="si">
+          <div class="sn" data-edit>①</div>
+          <h5 data-edit>教培机构一体化赋能</h5>
+          <p data-edit>流量+SaaS+就业+课程，解决合作机构从获客到交付的全链路需求</p>
+        </div>
+        <div class="si">
+          <div class="sn" data-edit>②</div>
+          <h5 data-edit>政企定制化人才培养</h5>
+          <p data-edit>定向AI人才培养与就业输送，以就业为唯一考核标准</p>
+        </div>
+        <div class="si">
+          <div class="sn" data-edit>③</div>
+          <h5 data-edit>AI商业内容制作</h5>
+          <p data-edit>广告、漫剧等AI内容代工，自有人才池保障交付效率与成本</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 联系方式 -->
+<section class="cta" data-sec="商务合作咨询" id="contact">
+  <div class="wrap">
+    <div class="sec-handle" style="border-color:rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff"><span class="sec-label" style="color:#fff">商务合作咨询</span><button style="border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff" onclick="moveSec(this,-1)" title="上移">↑</button><button style="border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff" onclick="moveSec(this,1)" title="下移">↓</button></div>
+    <h3 data-edit>商务合作咨询</h3>
+    <p class="cta-sb" data-edit>欢迎培训机构、院校、企业及产业链伙伴洽谈合作</p>
+    <div class="ct-r">
+      <div class="ctc">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <h5 data-edit>合作热线</h5>
+        <p data-edit>400-888-0000</p>
+      </div>
+      <div class="ctc">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <h5 data-edit>商务邮箱</h5>
+        <p data-edit>business@zhiqucloud.cn</p>
+      </div>
+      <div class="ctc">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <h5 data-edit>微信咨询</h5>
+        <div class="qr" data-edit-img>替换为<br>微信二维码</div>
+      </div>
+      <div class="ctc">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <h5 data-edit>公众号</h5>
+        <div class="qr" data-edit-img>替换为<br>公众号二维码</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <p>© 2026 职趣云集团 &nbsp;|&nbsp; 广州市天河区高塘路253号时代E-PARK（6栋3楼）&nbsp;|&nbsp; <a href="https://www.zhiqucloud.cn" target="_blank">www.zhiqucloud.cn</a> &nbsp;|&nbsp; <a href="javascript:void(0)" onclick="enterEdit()" style="opacity:.25;font-size:10px">管理</a></p>
+  </div>
+</footer>
+
+</div><!-- end .page -->
+
+<!-- 隐藏的图片上传input -->
+<input type="file" id="imgUpload" accept="image/*" style="display:none">
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
